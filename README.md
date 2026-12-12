@@ -47,7 +47,7 @@ Approve PR in another repository:
     repository: owner/repo
 ```
 
-Skip approval when the workflow runs under the PR author's account (since users can't approve their own pull requests):
+Skip approval when the workflow runs under the PR author's account (_users cannot approve their own pull request_):
 
 ```yaml
 - uses: remarkablemark/approve-pr@v1
