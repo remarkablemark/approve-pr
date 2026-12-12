@@ -11,7 +11,7 @@
 > If you see the error:
 >
 > ```
-> GraphQL: Resource not accessible by integration
+> GraphQL: GitHub Actions is not permitted to approve pull requests.
 > ```
 >
 > Enable **Settings** → **Actions** → **General** → **Workflow permissions** → **Allow GitHub Actions to create and approve pull requests**
