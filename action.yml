@@ -3,20 +3,29 @@ description: Approves a pull request.
 author: remarkablemark
 
 inputs:
-  version:
-    description: Version
+  pull-request:
+    description: Pull request number
     required: false
-    default: 1.2.3
+    default: ${{ github.event.pull_request.number }}
+  token:
+    description: GitHub token
+    required: false
+    default: ${{ github.token }}
+  repository:
+    description: GitHub repository
+    required: false
+    default: ${{ github.repository }}
 
 runs:
   using: composite
   steps:
-    - name: Print version
+    - name: Approve PR
       shell: bash
-      run: |
-        echo "version: $VERSION"
+      run: gh pr review "$PULL_REQUEST" --approve --repo "$REPOSITORY"
       env:
-        VERSION: ${{ inputs.version }}
+        GH_TOKEN: ${{ inputs.token }}
+        PULL_REQUEST: ${{ inputs.pull-request }}
+        REPOSITORY: ${{ inputs.repository }}
 
 branding:
   icon: git-pull-request
