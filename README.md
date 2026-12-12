@@ -72,7 +72,7 @@ permissions:
 **Optional**: The pull request number. Defaults to `${{ github.event.pull_request.number }}`:
 
 ```yaml
-- uses: remarkablemark/auto-merge@v1
+- uses: remarkablemark/approve-pr@v1
   with:
     pull-request: 42
 ```
@@ -82,7 +82,7 @@ permissions:
 **Optional**: GitHub token. Defaults to `${{ github.token }}`:
 
 ```yaml
-- uses: remarkablemark/auto-merge@v1
+- uses: remarkablemark/approve-pr@v1
   with:
     token: ${{ secrets.MY_TOKEN }}
 ```
@@ -92,7 +92,7 @@ permissions:
 **Optional**: GitHub repository. Defaults to `${{ github.repository }}`:
 
 ```yaml
-- uses: remarkablemark/auto-merge@v1
+- uses: remarkablemark/approve-pr@v1
   with:
     repository: owner/repo
 ```
