@@ -1,29 +1,41 @@
-# github-actions-composite-template
+# approve-pr
 
-[![GitHub Release](https://img.shields.io/github/v/release/remarkablemark/github-actions-composite-template)](https://github.com/remarkablemark/github-actions-composite-template/releases)
-[![test](https://github.com/remarkablemark/github-actions-composite-template/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablemark/github-actions-composite-template/actions/workflows/test.yml)
-[![lint](https://github.com/remarkablemark/github-actions-composite-template/actions/workflows/lint.yml/badge.svg)](https://github.com/remarkablemark/github-actions-composite-template/actions/workflows/lint.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/remarkablemark/approve-pr)](https://github.com/remarkablemark/approve-pr/releases)
+[![test](https://github.com/remarkablemark/approve-pr/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablemark/approve-pr/actions/workflows/test.yml)
+[![lint](https://github.com/remarkablemark/approve-pr/actions/workflows/lint.yml/badge.svg)](https://github.com/remarkablemark/approve-pr/actions/workflows/lint.yml)
 
-⚙️ GitHub Actions Composite Template. Inspired by [remarkablemark/hello-world-composite-action](https://github.com/remarkablemark/hello-world-composite-action).
+✅ GitHub Action that approves a pull request.
+
+> [!NOTE]
+>
+> If you see the error:
+>
+> ```
+> GraphQL: Resource not accessible by integration
+> ```
+>
+> Enable **Settings** → **Actions** → **General** → **Workflow permissions** → **Allow GitHub Actions to create and approve pull requests**
 
 ## Quick Start
 
 ```yaml
-on: push
+on: pull_request
 jobs:
-  github-actions-composite-template:
+  approve-pr:
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
     steps:
-      - name: GitHub Actions Composite Template
-        uses: remarkablemark/github-actions-composite-template@v1
+      - name: Approve PR
+        uses: remarkablemark/approve-pr@v1
 ```
 
 ## Usage
 
-**Basic:**
+Approve PR in current repository:
 
 ```yaml
-- uses: remarkablemark/github-actions-composite-template@v1
+- uses: remarkablemark/approve-pr@v1
 ```
 
 See [action.yml](action.yml)
@@ -35,7 +47,7 @@ See [action.yml](action.yml)
 **Optional**: The version. Defaults to `1.2.3`:
 
 ```yaml
-- uses: remarkablemark/github-actions-composite-template@v1
+- uses: remarkablemark/approve-pr@v1
   with:
     version: 1.2.3
 ```
