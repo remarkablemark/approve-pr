@@ -38,18 +38,63 @@ Approve PR in current repository:
 - uses: remarkablemark/approve-pr@v1
 ```
 
-See [action.yml](action.yml)
-
-## Inputs
-
-### `version`
-
-**Optional**: The version. Defaults to `1.2.3`:
+Approve PR in another repository:
 
 ```yaml
 - uses: remarkablemark/approve-pr@v1
   with:
-    version: 1.2.3
+    token: ${{ secrets.PAT }}
+    repository: owner/repo
+```
+
+Skip approval when the workflow runs under the PR author's account (since users can't approve their own pull requests):
+
+```yaml
+- uses: remarkablemark/approve-pr@v1
+  continue-on-error: true
+```
+
+See [action.yml](action.yml)
+
+## Permissions
+
+This workflow requires the permissions:
+
+```yaml
+permissions:
+  pull-requests: write
+```
+
+## Inputs
+
+### `pull-request`
+
+**Optional**: The pull request number. Defaults to `${{ github.event.pull_request.number }}`:
+
+```yaml
+- uses: remarkablemark/auto-merge@v1
+  with:
+    pull-request: 42
+```
+
+### `token`
+
+**Optional**: GitHub token. Defaults to `${{ github.token }}`:
+
+```yaml
+- uses: remarkablemark/auto-merge@v1
+  with:
+    token: ${{ secrets.MY_TOKEN }}
+```
+
+### `repository`
+
+**Optional**: GitHub repository. Defaults to `${{ github.repository }}`:
+
+```yaml
+- uses: remarkablemark/auto-merge@v1
+  with:
+    repository: owner/repo
 ```
 
 ## License
